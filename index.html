@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Biblical Prompt Pro</title>
+
+<style>
+body {
+    background: #0f172a;
+    color: #e2e8f0;
+    font-family: Arial, sans-serif;
+    padding: 20px;
+}
+
+.container {
+    max-width: 600px;
+    margin: auto;
+    background: #1e293b;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+h2 {
+    text-align: center;
+    color: #22d3ee;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: none;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background: #22d3ee;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+textarea {
+    height: 220px;
+    background: #0f172a;
+    color: #e2e8f0;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+<h2>Biblical Prompt Pro</h2>
+
+<input id="char" placeholder="Tokoh (David, Saul, Samuel)">
+<input id="scene" placeholder="Scene (contoh: preparing to fight Goliath)">
+
+<select id="role">
+<option value="shepherd">Gembala</option>
+<option value="king">Raja</option>
+<option value="prophet">Nabi</option>
+</select>
+
+<button onclick="gen()">Generate Prompt</button>
+
+<textarea id="out" placeholder="Hasil prompt muncul di sini..."></textarea>
+</div>
+
+<script>
+function gen(){
+
+let c = document.getElementById("char").value;
+let s = document.getElementById("scene").value;
+let r = document.getElementById("role").value;
+
+// ROLE SYSTEM
+let role = "";
+
+if(r==="shepherd"){
+role = "holding a primitive sling made of two cords and a leather pouch, one cord looped around fingers, the other firmly gripped, no Y-shape, no modern slingshot";
+}
+
+if(r==="king"){
+role = "wearing a simple bronze crown, layered robe, holding a wooden spear with a slightly uneven shaft, firmly gripped, handcrafted and worn";
+}
+
+if(r==="prophet"){
+role = "holding a wooden staff, simple humble appearance";
+}
+
+// BASE SYSTEM (RUMUS KAMU)
+let base = `
+a Middle Eastern person, slightly asymmetrical face, weathered skin, realistic proportions,
+
+wearing coarse linen robe, faded earthy tones, worn and wrinkled fabric, simple structure,
+
+barefoot or simple thin leather sandals with minimal straps, flat sole, handmade, worn and dusty,
+
+fabric slightly moving with the breeze, dust particles in the air,
+
+ancient Israel environment with dry ground, stones, natural landscape, no modern elements,
+
+natural lighting, soft shadows,
+
+historically grounded, realistic interaction, no modern design
+`;
+
+// FINAL PROMPT
+let prompt = `Cinematic biblical illustration, ${c} ${s},
+
+${base},
+
+${role},
+
+high detail, 8K`;
+
+document.getElementById("out").value = prompt;
+}
+</script>
+
+</body>
+</html>
